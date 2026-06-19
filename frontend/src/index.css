@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans antialiased;
+    background: #FFFFFF;
+    color: #111111;
+  }
+}
+
+@layer utilities {
+  .card {
+    @apply rounded-2xl;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .card:hover {
+    border-color: #D1D5DB;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  .surface {
+    @apply rounded-xl;
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+  }
+  .glass {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid #E5E7EB;
+  }
+  .label {
+    @apply text-xs font-medium tracking-widest uppercase;
+    color: #6B7280;
+  }
+  .gradient-text {
+    background: linear-gradient(90deg, #2563EB 0%, #7C3AED 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .btn-primary {
+    @apply text-sm font-semibold rounded-xl transition-all;
+    background: #111111;
+    color: white;
+  }
+  .btn-primary:hover {
+    background: #000000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+  }
+  .btn-primary:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .btn-ghost {
+    @apply text-sm font-semibold rounded-xl transition-all;
+    background: white;
+    color: #111111;
+    border: 1px solid #E5E7EB;
+  }
+  .btn-ghost:hover {
+    background: #F9FAFB;
+    border-color: #D1D5DB;
+  }
+  .input-glass {
+    @apply w-full rounded-xl px-4 py-3 text-sm transition-all;
+    background: white;
+    border: 1px solid #D1D5DB;
+    color: #111111;
+    outline: none;
+  }
+  .input-glass::placeholder {
+    color: #9CA3AF;
+  }
+  .input-glass:focus {
+    border-color: #111111;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+  }
+  .float-anim {
+    animation: float 5s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.28); }
